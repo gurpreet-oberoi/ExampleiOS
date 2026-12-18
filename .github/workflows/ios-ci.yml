@@ -31,7 +31,17 @@ jobs:
           xcodebuild \
             -project ExampleCICD.xcodeproj \
             -scheme ExampleCICD \
-            -destination 'generic/platform=iOS Simulator' \
+            -destination 'platform=iOS Simulator,name=iPhone 17' \
             CODE_SIGNING_ALLOWED=NO \
             build
+
+      - name: Run unit tests
+        run: |
+          xcodebuild \
+            -project ExampleCICD.xcodeproj \
+            -scheme ExampleCICD \
+            -destination 'platform=iOS Simulator,name=iPhone 17' \
+            CODE_SIGNING_ALLOWED=NO \
+            test
+
 
