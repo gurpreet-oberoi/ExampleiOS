@@ -71,4 +71,8 @@ final class CalculatorViewModelTests: XCTestCase {
     func testDivide_IntegerDivision_ReturnsTruncatedResult() {
         XCTAssertEqual(viewModel.divide(val1: 7, val2: 2), 3)
     }
+    
+    func testSquare_PositiveNumber_ReturnsSquare() {
+        XCTAssertEqual(viewModel.square(val: 5), 25)
+    }
 }

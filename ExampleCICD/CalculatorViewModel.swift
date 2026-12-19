@@ -25,4 +25,8 @@ class CalculatorViewModel {
         return val1 / val2
     }
     
+    func square(val: Int) -> Int {
+        return val * val
+    }
+    
 }
