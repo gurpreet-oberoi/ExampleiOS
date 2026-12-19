@@ -26,6 +26,7 @@ jobs:
       - name: Show Xcode version
         run: xcodebuild -version
 
+      
       - name: Build and run unit tests
         run: |
           xcodebuild \
@@ -33,5 +34,38 @@ jobs:
             -scheme ExampleCICD \
             -destination 'platform=iOS Simulator,name=iPhone 17' \
             -only-testing:ExampleCICDTests \
+            -resultBundlePath TestResults.xcresult \
             CODE_SIGNING_ALLOWED=NO \
             test
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: ios-test-results
+          path: |
+            **/*.xcresult
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Archive iOS app (unsigned)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          xcodebuild \
+            -project ExampleCICD.xcodeproj \
+            -scheme ExampleCICD \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/ExampleCICD.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            archive
+
+      - name: Upload iOS archive
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v5
+        with:
+          name: ExampleCICD-unsigned-archive
+          path: ${{ runner.temp }}/ExampleCICD.xcarchive
+          retention-days: 7
+          if-no-files-found: error
