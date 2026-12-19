@@ -75,4 +75,8 @@ final class CalculatorViewModelTests: XCTestCase {
     func testSquare_PositiveNumber_ReturnsSquare() {
         XCTAssertEqual(viewModel.square(val: 5), 25)
     }
+    
+    func testSquare_NegativeNumber_ReturnsSquare() {
+        XCTAssertEqual(viewModel.square(val: -4), 16)
+    }
 }
