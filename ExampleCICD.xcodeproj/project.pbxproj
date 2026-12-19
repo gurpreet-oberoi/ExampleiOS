@@ -53,11 +53,6 @@
 			path = ExampleCICDTests;
 			sourceTree = "<group>";
 		};
-		C72B0D0C2E34BA4000D2767B /* ExampleCICDUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = ExampleCICDUITests;
-			sourceTree = "<group>";
-		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -90,7 +85,6 @@
 			children = (
 				C72B0CE82E34BA3F00D2767B /* ExampleCICD */,
 				C72B0D022E34BA4000D2767B /* ExampleCICDTests */,
-				C72B0D0C2E34BA4000D2767B /* ExampleCICDUITests */,
 				C72B0CE72E34BA3F00D2767B /* Products */,
 			);
 			sourceTree = "<group>";
@@ -165,9 +159,6 @@
 			);
 			dependencies = (
 				C72B0D0B2E34BA4000D2767B /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				C72B0D0C2E34BA4000D2767B /* ExampleCICDUITests */,
 			);
 			name = ExampleCICDUITests;
 			packageProductDependencies = (
