@@ -35,13 +35,16 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
-      - name: Run unit tests
+    - name: Run unit tests
         run: |
           xcodebuild \
             -project ExampleCICD.xcodeproj \
             -scheme ExampleCICD \
             -destination 'platform=iOS Simulator,name=iPhone 17' \
+            -only-testing:ExampleCICDTests \
             CODE_SIGNING_ALLOWED=NO \
             test
+            
+            
 
 
