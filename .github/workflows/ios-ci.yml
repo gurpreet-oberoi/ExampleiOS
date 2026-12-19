@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   build:
-    name: Build iOS App
+    name: Build and Test iOS App
     runs-on: macos-latest
 
     steps:
@@ -26,22 +26,12 @@ jobs:
       - name: Show Xcode version
         run: xcodebuild -version
 
-      - name: Build app
+      - name: Build and run unit tests
         run: |
           xcodebuild \
             -project ExampleCICD.xcodeproj \
             -scheme ExampleCICD \
             -destination 'platform=iOS Simulator,name=iPhone 17' \
-            CODE_SIGNING_ALLOWED=NO \
-            build
-
-      - name: Run unit tests
-        run: |
-          xcodebuild \
-            -project ExampleCICD.xcodeproj \
-            -scheme ExampleCICD \
-            -destination 'platform=iOS Simulator,name=iPhone 17' \
+            -only-testing:ExampleCICDTests \
             CODE_SIGNING_ALLOWED=NO \
             test
-
-

@@ -37,20 +37,6 @@
 			);
 			target = C72B0CE52E34BA3F00D2767B /* ExampleCICD */;
 		};
-		C7DE0A6830D591A60007E7D7 /* Exceptions for "ExampleCICDUITests" folder in "ExampleCICDTests" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				CalculatorViewModelTests.swift,
-			);
-			target = C72B0CFE2E34BA4000D2767B /* ExampleCICDTests */;
-		};
-		C7DE0A6930D591A60007E7D7 /* Exceptions for "ExampleCICDUITests" folder in "ExampleCICDUITests" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				CalculatorViewModelTests.swift,
-			);
-			target = C72B0D082E34BA4000D2767B /* ExampleCICDUITests */;
-		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -65,15 +51,6 @@
 		C72B0D022E34BA4000D2767B /* ExampleCICDTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = ExampleCICDTests;
-			sourceTree = "<group>";
-		};
-		C72B0D0C2E34BA4000D2767B /* ExampleCICDUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				C7DE0A6830D591A60007E7D7 /* Exceptions for "ExampleCICDUITests" folder in "ExampleCICDTests" target */,
-				C7DE0A6930D591A60007E7D7 /* Exceptions for "ExampleCICDUITests" folder in "ExampleCICDUITests" target */,
-			);
-			path = ExampleCICDUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -108,7 +85,6 @@
 			children = (
 				C72B0CE82E34BA3F00D2767B /* ExampleCICD */,
 				C72B0D022E34BA4000D2767B /* ExampleCICDTests */,
-				C72B0D0C2E34BA4000D2767B /* ExampleCICDUITests */,
 				C72B0CE72E34BA3F00D2767B /* Products */,
 			);
 			sourceTree = "<group>";
@@ -183,9 +159,6 @@
 			);
 			dependencies = (
 				C72B0D0B2E34BA4000D2767B /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				C72B0D0C2E34BA4000D2767B /* ExampleCICDUITests */,
 			);
 			name = ExampleCICDUITests;
 			packageProductDependencies = (
